@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat - Alumni Connect Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">Alumni Connect Portal</h1>
+            <p class="site-tagline">Connecting Students with Alumni for Growth and Opportunities</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <!-- Dynamically populated by common.js adjustNavigation() -->
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+
+            <div class="page-section" id="chat-section">
+                <h2><i class="fas fa-comments"></i> Mentor-Mentee Chat Room</h2>
+                
+                <div style="margin-bottom: 16px;">
+                    <label for="chatroom-select" style="font-weight: 600; margin-right: 8px; color: #4A5568;">Select Chat Connection:</label>
+                    <select id="chatroom-select" onchange="selectChatRoom(this.value);" style="padding: 8px 12px; border-radius: 4px; border: 1px solid #D1D5DB; font-size: 0.9rem; outline: none;">
+                        <option value="">-- Loading Active Chats --</option>
+                    </select>
+                </div>
+
+                <div class="chat-wrapper" style="display: flex; flex-direction: column; height: 500px; border: 1px solid #D1D5DB; border-radius: 6px; background-color: #ffffff; overflow: hidden;">
+                    <!-- Message Log -->
+                    <div id="chat-messages" style="flex: 1; padding: 20px; overflow-y: auto; background-color: #f9f9f9; display: flex; flex-direction: column; gap: 12px;">
+                        <div id="chat-placeholder" style="text-align: center; color: #888; margin-top: 150px;">
+                            <i class="fas fa-comments" style="font-size: 2.5rem; margin-bottom: 12px; display: block; color: #2F855A;"></i>
+                            Connecting to real-time chat server...
+                        </div>
+                    </div>
+                    
+                    <!-- Send Box -->
+                    <form id="chat-form" onsubmit="return handleSend(event);" style="display: flex; border-top: 1px solid #D1D5DB; padding: 12px; gap: 10px; background-color: #ffffff;">
+                        <input type="text" id="chat-message-input" placeholder="Type your message here..." style="flex: 1; padding: 10px 14px; border: 1px solid #D1D5DB; border-radius: 4px; font-size: 0.9rem;" autocomplete="off" disabled>
+                        <button type="submit" id="chat-send-btn" class="btn btn-primary" style="padding: 10px 24px;" disabled>
+                            <i class="fas fa-paper-plane"></i> Send
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2024 Alumni Connect Portal. Developed as a College Project.</p>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+
+</html>

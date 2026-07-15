@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Register - Alumni Connect Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">Alumni Connect Portal</h1>
+            <p class="site-tagline">Connecting Students with Alumni for Growth and Opportunities</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="student-login.html">Student Login</a></li>
+                <li><a href="alumni-login.html">User Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+
+            <div class="form-container" style="max-width:560px;">
+                <h2>User Registration (Alumni)</h2>
+                <p class="form-subtitle">Create an account to join as an alumnus mentor.</p>
+
+                <form id="alumni-register-form" onsubmit="return validateAlumniRegister();" novalidate>
+
+                    <div id="register-alert" class="alert alert-error" style="display:none;margin-bottom:14px;"></div>
+
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name">
+                        <span id="name-error" class="error-msg"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email address">
+                        <span id="email-error" class="error-msg"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Minimum 6 characters">
+                        <span id="password-error" class="error-msg"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="company">Current Company</label>
+                        <input type="text" id="company" name="company" placeholder="e.g. Infosys, TCS, Google">
+                        <span id="company-error" class="error-msg"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="designation">Designation</label>
+                        <input type="text" id="designation" name="designation"
+                            placeholder="e.g. Software Engineer, Product Manager">
+                        <span id="designation-error" class="error-msg"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="experience">Years of Experience</label>
+                        <select id="experience" name="experience">
+                            <option value="">-- Select Experience --</option>
+                            <option value="0-1">Less than 1 year</option>
+                            <option value="1-3">1 – 3 years</option>
+                            <option value="3-5">3 – 5 years</option>
+                            <option value="5-10">5 – 10 years</option>
+                            <option value="10+">More than 10 years</option>
+                        </select>
+                        <span id="experience-error" class="error-msg"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="department">Graduated Department</label>
+                        <select id="department" name="department">
+                            <option value="">-- Select Department --</option>
+                            <option value="CSE">Computer Science and Engineering</option>
+                            <option value="ECE">Electronics and Communication Engineering</option>
+                            <option value="EEE">Electrical and Electronics Engineering</option>
+                            <option value="MECH">Mechanical Engineering</option>
+                            <option value="CIVIL">Civil Engineering</option>
+                            <option value="IT">Information Technology</option>
+                            <option value="AIDS">Artificial Intelligence and Data Science</option>
+                            <option value="TEXTILE">Textile Engineering</option>
+                            <option value="BIOTECH">Biotechnology</option>
+                            <option value="AIML">Artificial Intelligence and Machine Learning</option>
+                            <option value="FOODTECH">Food Technology</option>
+                            <option value="CSBS">Computer Science and Business Systems</option>
+                            <option value="MECHATRONICS">Mechatronics Engineering</option>
+                        </select>
+                        <span id="department-error" class="error-msg"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="grad-year">Year of Graduation</label>
+                        <input type="number" id="grad-year" name="grad-year" placeholder="e.g. 2022" min="1990"
+                            max="2026">
+                        <span id="grad-year-error" class="error-msg"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary form-submit">
+                        <i class="fas fa-user-plus"></i> Register
+                    </button>
+
+                </form>
+
+                <div class="form-footer-link">
+                    Already registered?
+                    <a href="alumni-login.html">Login here</a>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2024 Alumni Connect Portal. Developed as a College Project.</p>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+</body>
+
+</html>

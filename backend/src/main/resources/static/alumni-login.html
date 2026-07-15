@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Login - Alumni Connect Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">Alumni Connect Portal</h1>
+            <p class="site-tagline">Connecting Students with Alumni for Growth and Opportunities</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="student-login.html">Student Login</a></li>
+                <li><a href="alumni-login.html" class="active">User Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+
+            <div class="form-container">
+                <h2>User Login (Alumni)</h2>
+                <p class="form-subtitle">Sign in to mentor students and post placement opportunities.</p>
+
+                <form id="alumni-login-form" onsubmit="return validateAlumniLogin();" novalidate>
+
+                    <div id="login-alert" class="alert alert-error" style="display:none;margin-bottom:14px;"></div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your registered email">
+                        <span id="email-error" class="error-msg"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter your password">
+                        <span id="password-error" class="error-msg"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary form-submit">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+
+                </form>
+
+                <div class="form-footer-link">
+                    Not registered yet?
+                    <a href="alumni-register.html">Register as Alumni</a>
+                    &nbsp;|&nbsp;
+                    <a href="forgot-password.html" style="color: #c53030; font-weight: 500;">Forgot Password?</a>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2024 Alumni Connect Portal. Developed as a College Project.</p>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+</body>
+
+</html>

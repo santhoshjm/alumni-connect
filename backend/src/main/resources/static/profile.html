@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Alumni Connect Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">Alumni Connect Portal</h1>
+            <p class="site-tagline">Connecting Students with Alumni for Growth and Opportunities</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="student-dashboard.html">Dashboard</a></li>
+                <li><a href="search-alumni.html">Search Alumni</a></li>
+                <li><a href="mentor-request.html">Mentor Requests</a></li>
+                <li><a href="placement-posts.html">Placements</a></li>
+                <li><a href="profile.html" class="active">Profile</a></li>
+                <li><a href="index.html">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+
+            <div class="profile-form-container">
+                <h2><i class="fas fa-user-circle"></i> My Profile</h2>
+
+                <div id="profile-alert" class="alert alert-success">
+                    Profile updated successfully.
+                </div>
+
+                <form id="profile-form" onsubmit="return validateProfile();" novalidate>
+
+                    <div class="form-group">
+                        <label for="profile-name">Full Name</label>
+                        <input type="text" id="profile-name" name="profile-name" value="Rahul Kumar">
+                        <span id="profile-name-error" class="error-msg"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profile-email">Email Address</label>
+                        <input type="email" id="profile-email" name="profile-email" value="rahul.kumar@college.edu">
+                        <span id="profile-email-error" class="error-msg"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profile-phone">Phone Number</label>
+                        <input type="tel" id="profile-phone" name="profile-phone" value="9876543210" maxlength="10">
+                        <span id="profile-phone-error" class="error-msg"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profile-department">Department</label>
+                        <select id="profile-department" name="profile-department">
+                            <option value="CSE" selected>Computer Science and Engineering</option>
+                            <option value="ECE">Electronics and Communication Engineering</option>
+                            <option value="EEE">Electrical and Electronics Engineering</option>
+                            <option value="MECH">Mechanical Engineering</option>
+                            <option value="CIVIL">Civil Engineering</option>
+                            <option value="IT">Information Technology</option>
+                            <option value="AIDS">Artificial Intelligence and Data Science</option>
+                            <option value="TEXTILE">Textile Engineering</option>
+                            <option value="BIOTECH">Biotechnology</option>
+                            <option value="AIML">Artificial Intelligence and Machine Learning</option>
+                            <option value="FOODTECH">Food Technology</option>
+                            <option value="CSBS">Computer Science and Business Systems</option>
+                            <option value="MECHATRONICS">Mechatronics Engineering</option>
+                        </select>
+                    </div>
+
+                    <div id="student-fields">
+                        <div class="form-group">
+                            <label for="profile-year">Year of Study</label>
+                            <select id="profile-year" name="profile-year">
+                                <option value="1">1st Year</option>
+                                <option value="2">2nd Year</option>
+                                <option value="3" selected>3rd Year</option>
+                                <option value="4">4th Year</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="alumni-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="profile-company">Current Company</label>
+                            <input type="text" id="profile-company" name="profile-company" placeholder="e.g. Infosys, TCS, Google">
+                            <span id="profile-company-error" class="error-msg"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-designation">Designation</label>
+                            <input type="text" id="profile-designation" name="profile-designation" placeholder="e.g. Software Engineer">
+                            <span id="profile-designation-error" class="error-msg"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-experience">Years of Experience</label>
+                            <select id="profile-experience" name="profile-experience">
+                                <option value="">-- Select Experience --</option>
+                                <option value="0-1">Less than 1 year</option>
+                                <option value="1-3">1 – 3 years</option>
+                                <option value="3-5">3 – 5 years</option>
+                                <option value="5-10">5 – 10 years</option>
+                                <option value="10+">More than 10 years</option>
+                            </select>
+                            <span id="profile-experience-error" class="error-msg"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-grad-year">Year of Graduation</label>
+                            <input type="number" id="profile-grad-year" name="profile-grad-year" placeholder="e.g. 2022" min="1990" max="2026">
+                            <span id="profile-grad-year-error" class="error-msg"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profile-skills">Skills</label>
+                        <input type="text" id="profile-skills" name="profile-skills"
+                            value="Java, Python, MySQL, HTML, CSS" placeholder="e.g. Java, Python, SQL">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profile-about">About Me</label>
+                        <textarea id="profile-about" name="profile-about" rows="3"
+                            placeholder="Write a short bio about yourself.">Final year CSE student interested in backend development and cloud computing. Looking for mentorship and placement guidance.</textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary form-submit">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2024 Alumni Connect Portal. Developed as a College Project.</p>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+
+</html>

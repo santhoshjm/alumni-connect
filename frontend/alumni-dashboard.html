@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Dashboard - Alumni Connect Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">Alumni Connect Portal</h1>
+            <p class="site-tagline">Connecting Students with Alumni for Growth and Opportunities</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="alumni-dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="placement-posts.html">Placement Posts</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="index.html">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+
+            <div class="dashboard-welcome">
+                <h2>Welcome, <span id="alumni-welcome-name">Alumni</span>!</h2>
+                <p><span id="alumni-welcome-company">Designation / Company</span> &nbsp;|&nbsp; Department: <span id="alumni-welcome-dept">-</span></p>
+            </div>
+
+            <div class="page-section">
+                <h2>Quick Actions</h2>
+                <div class="alumni-dash-actions">
+
+                    <a href="#mentor-requests-section" class="btn btn-primary">
+                        <i class="fas fa-handshake"></i> View Mentor Requests
+                    </a>
+
+                    <a href="#create-post-section" class="btn btn-secondary">
+                        <i class="fas fa-plus-circle"></i> Create Placement Post
+                    </a>
+
+                    <a href="profile.html" class="btn btn-secondary">
+                        <i class="fas fa-user"></i> My Profile
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="page-section" id="notifications-section">
+                <h2><i class="fas fa-bell"></i> College Announcements & Notifications</h2>
+                <ul id="notifications-list" style="list-style: none; padding: 0;">
+                    <li style="padding: 10px; border-bottom: 1px solid #eee; color: #666; font-size: 0.9rem;">
+                        <i class="fas fa-info-circle" style="color: #2F855A; margin-right: 8px;"></i>
+                        Welcome to Alumni Connect Portal! Keep track of student mentorship requests below and receive notifications about college events here.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="page-section" id="mentor-requests-section">
+                <h2>Mentor Requests</h2>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Department</th>
+                            <th>Year</th>
+                            <th>Message</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="6" style="text-align:center;color:#888;">Loading requests...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="page-section" id="create-post-section">
+                <h2>Create Placement Post</h2>
+
+                <div id="post-alert" class="alert alert-success">
+                    Placement post created successfully!
+                </div>
+
+                <form id="placement-post-form" onsubmit="return submitPlacementPost();" novalidate>
+
+                    <div class="form-group">
+                        <label for="post-company">Company Name</label>
+                        <input type="text" id="post-company" name="post-company" placeholder="e.g. Wipro Technologies">
+                        <span id="post-company-error" class="error-msg"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="post-role">Job Role</label>
+                        <input type="text" id="post-role" name="post-role" placeholder="e.g. Software Engineer">
+                        <span id="post-role-error" class="error-msg"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="post-package">Package (LPA)</label>
+                        <input type="text" id="post-package" name="post-package" placeholder="e.g. 6.5 LPA">
+                        <span id="post-package-error" class="error-msg"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="post-deadline">Application Deadline</label>
+                        <input type="date" id="post-deadline" name="post-deadline">
+                        <span id="post-deadline-error" class="error-msg"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="post-description">Job Description</label>
+                        <textarea id="post-description" name="post-description" rows="3"
+                            placeholder="Brief description of the role and requirements."></textarea>
+                        <span id="post-description-error" class="error-msg"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Post Job
+                    </button>
+
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2024 Alumni Connect Portal. Developed as a College Project.</p>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/alumni-dashboard.js"></script>
+</body>
+
+</html>

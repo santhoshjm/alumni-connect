@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Feed - Alumni Connect Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .feed-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+        @media (max-width: 768px) {
+            .feed-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        .post-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 12px;
+        }
+        .post-author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #E2E8F0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4A5568;
+            font-size: 1.2rem;
+        }
+        .post-author-info h4 {
+            margin: 0;
+            color: #2D3748;
+            font-size: 0.95rem;
+        }
+        .post-author-info p {
+            margin: 0;
+            color: #718096;
+            font-size: 0.8rem;
+        }
+        .post-badge {
+            background-color: #EBF8FF;
+            color: #2B6CB0;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            align-self: flex-start;
+        }
+        .post-content {
+            font-size: 0.95rem;
+            color: #2D3748;
+            line-height: 1.5;
+            margin-bottom: 16px;
+            white-space: pre-wrap;
+        }
+        .post-image {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 14px;
+        }
+        .post-actions {
+            display: flex;
+            border-top: 1px solid #EDF2F7;
+            border-bottom: 1px solid #EDF2F7;
+            padding: 8px 0;
+            margin-bottom: 16px;
+            gap: 20px;
+        }
+        .post-action-btn {
+            background: none;
+            border: none;
+            color: #4A5568;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .post-action-btn:hover {
+            color: #2B6CB0;
+        }
+        .post-action-btn.liked {
+            color: #C53030;
+        }
+        .comments-section {
+            background-color: #F7FAFC;
+            padding: 12px;
+            border-radius: 6px;
+        }
+        .comment-item {
+            font-size: 0.85rem;
+            border-bottom: 1px dashed #E2E8F0;
+            padding: 6px 0;
+            color: #4D5562;
+        }
+        .comment-item:last-child {
+            border-bottom: none;
+        }
+        .comment-input-form {
+            display: flex;
+            margin-top: 10px;
+            gap: 8px;
+        }
+        .comment-input-form input {
+            flex: 1;
+            padding: 6px 10px;
+            border: 1px solid #CBD5E0;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+        .creator-widget {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">Alumni Connect Portal</h1>
+            <p class="site-tagline">Connecting Students with Alumni for Growth and Opportunities</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <!-- Dynamically adjusted navigation links -->
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            
+            <div class="dashboard-welcome">
+                <h2>Alumni Feed & Career Insights</h2>
+                <p>Stay updated with career tips, interview advice, and success stories shared by verified alumni.</p>
+            </div>
+
+            <div class="feed-container">
+                
+                <!-- Posts Timeline -->
+                <div class="feed-timeline">
+                    <div id="posts-alert" class="alert alert-success" style="display:none;margin-bottom:14px;"></div>
+                    <div id="posts-list">
+                        <!-- Loaded dynamically -->
+                        <p style="text-align: center; color: #718096; padding: 40px 0;">Loading feed timeline...</p>
+                    </div>
+                </div>
+
+                <!-- Create Post Widget (Visible only to Alumni) -->
+                <div class="feed-sidebar">
+                    <div class="creator-widget" id="post-creator-widget" style="display: none;">
+                        <h3 style="color: #2D3748; margin-bottom: 15px; font-size: 1.1rem; border-bottom: 2px solid #E2E8F0; padding-bottom: 8px;">
+                            <i class="fas fa-edit"></i> Share Insight
+                        </h3>
+                        <form id="create-post-form" onsubmit="return handleCreatePost(event);">
+                            <div class="form-group">
+                                <label for="post-type" style="font-size: 0.85rem;">Insight Category</label>
+                                <select id="post-type" style="width: 100%; padding: 8px; border: 1px solid #CBD5E0; border-radius: 4px; font-size: 0.9rem;">
+                                    <option value="CAREER_TIP">Career Tip</option>
+                                    <option value="INTERVIEW_EXPERIENCE">Interview Experience</option>
+                                    <option value="SUCCESS_STORY">Success Story</option>
+                                    <option value="INTERNSHIP_ADVICE">Internship Advice</option>
+                                    <option value="GENERAL">General update</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-top: 12px;">
+                                <label for="post-content" style="font-size: 0.85rem;">Write something</label>
+                                <textarea id="post-content" required rows="4" style="width: 100%; padding: 8px; border: 1px solid #CBD5E0; border-radius: 4px; font-size: 0.9rem;" placeholder="What's on your mind? Share guidance with students..."></textarea>
+                            </div>
+                            <div class="form-group" style="margin-top: 12px;">
+                                <label for="post-image-url" style="font-size: 0.85rem;">Image URL (Optional)</label>
+                                <input type="text" id="post-image-url" style="width: 100%; padding: 8px; border: 1px solid #CBD5E0; border-radius: 4px; font-size: 0.9rem;" placeholder="Paste image address if any">
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 15px;">Post to Feed</button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2024 Alumni Connect Portal. Developed as a College Project.</p>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/feed.js"></script>
+</body>
+
+</html>

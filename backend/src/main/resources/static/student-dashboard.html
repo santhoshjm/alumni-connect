@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Alumni Connect Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">Alumni Connect Portal</h1>
+            <p class="site-tagline">Connecting Students with Alumni for Growth and Opportunities</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="student-dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="search-alumni.html">Search Alumni</a></li>
+                <li><a href="mentor-request.html">Mentor Requests</a></li>
+                <li><a href="placement-posts.html">Placements</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="index.html">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+
+            <div class="dashboard-welcome">
+                <h2>Welcome, <span id="alumni-welcome-name">Student</span>!</h2>
+                <p>Department: <span id="alumni-welcome-dept">-</span> &nbsp;|&nbsp; Year: <span id="alumni-welcome-year">N/A</span> Year</p>
+            </div>
+
+            <div class="dashboard-cards">
+
+                <a href="search-alumni.html" class="dash-card">
+                    <i class="fas fa-search"></i>
+                    <h3>Search Alumni</h3>
+                    <p>Find alumni by department, company, or designation and request mentorship.</p>
+                </a>
+
+                <a href="mentor-request.html" class="dash-card">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Mentor Requests</h3>
+                    <p>Track the status of your sent mentorship requests — pending, accepted, or rejected.</p>
+                </a>
+
+                <a href="placement-posts.html" class="dash-card">
+                    <i class="fas fa-briefcase"></i>
+                    <h3>Placement Posts</h3>
+                    <p>View job and internship opportunities posted by alumni from top companies.</p>
+                </a>
+
+            </div>
+
+            <div class="page-section" id="notifications-section" style="margin-top: 28px;">
+                <h2><i class="fas fa-bell"></i> Notifications</h2>
+                <ul id="notifications-list" style="list-style: none; padding: 0;">
+                    <li style="padding: 10px; border-bottom: 1px solid #eee; color: #666; font-size: 0.9rem;">
+                        <i class="fas fa-info-circle" style="color: #2F855A; margin-right: 8px;"></i>
+                        Welcome to Alumni Connect Portal! Keep an eye here for updates on your mentor requests and college event announcements.
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2024 Alumni Connect Portal. Developed as a College Project.</p>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+</body>
+
+</html>
